@@ -1,0 +1,523 @@
+[
+  {
+    "font": 17.22,
+    "text": "Attention Is All You Need",
+    "children": [
+      {
+        "font": 9.96,
+        "text": "Ashish Vaswani Google Brain avaswani@google.com Noam Shazeer Google Brain noam@google.com Niki Parmar Google Research nikip@google.com Jakob Uszkoreit Google Research usz@google.com Llion Jones Google Research llion@google.com Aidan N. Gomez University of Toronto aidan@cs.toronto.edu \u0141ukasz Kaiser Google Brain lukaszkaiser@google.com Illia Polosukhin illia.polosukhin@gmail.com",
+        "children": [
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217\u2020",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217",
+            "children": []
+          },
+          {
+            "font": 6.97,
+            "text": "\u2217\u2021",
+            "children": []
+          }
+        ]
+      },
+      {
+        "font": 11.96,
+        "text": "Abstract 1 Introduction 2 Background 3 Model Architecture",
+        "children": [
+          {
+            "font": 10.06,
+            "text": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, entirely. Experiments on two machine translation tasks show these models to less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English- to-German translation task, improving over the existing best results, including training for 3.5 days on eight GPUs, a small fraction of the training costs of the",
+            "children": [
+              {
+                "font": 9.86,
+                "text": "based solely on attention mechanisms, dispensing with recurrence and convolutions",
+                "children": []
+              },
+              {
+                "font": 10.02,
+                "text": "be superior in quality while being more parallelizable and requiring signi\ufb01cantly",
+                "children": []
+              },
+              {
+                "font": 9.86,
+                "text": "ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.0 after",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "best models from the literature.",
+                "children": []
+              }
+            ]
+          },
+          {
+            "font": 10.06,
+            "text": "Recurrent neural networks, long short-term memory [ ] and gated recurrent [ ] neural networks transduction problems such as language modeling and machine translation [ , , ]. Numerous Recurrent models typically factor computation along the symbol positions of the input and output In this work we propose the Transformer, a model architecture eschewing recurrence and instead",
+            "children": [
+              {
+                "font": 9.96,
+                "text": "12",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "7",
+                "children": []
+              },
+              {
+                "font": 10.05,
+                "text": "in particular, have been \ufb01rmly established as state of the art approaches in sequence modeling and",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "29",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "2",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "5",
+                "children": []
+              },
+              {
+                "font": 9.86,
+                "text": "efforts have since continued to push the boundaries of recurrent language models and encoder-decoder",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "architectures [31, 21, 13].",
+                "children": [
+                  {
+                    "font": 5.98,
+                    "text": "\u2217",
+                    "children": []
+                  },
+                  {
+                    "font": 8.88,
+                    "text": "Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started",
+                    "children": []
+                  },
+                  {
+                    "font": 9.0,
+                    "text": "the effort to evaluate this idea. Ashish, with Illia, designed and implemented the \ufb01rst Transformer models and",
+                    "children": [
+                      {
+                        "font": 8.88,
+                        "text": "has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "font": 9.02,
+                    "text": "attention and the parameter-free position representation and became the other person involved in nearly every",
+                    "children": [
+                      {
+                        "font": 8.96,
+                        "text": "detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and",
+                        "children": [
+                          {
+                            "font": 8.93,
+                            "text": "tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and",
+                            "children": [
+                              {
+                                "font": 8.88,
+                                "text": "ef\ufb01cient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "font": 8.97,
+                        "text": "our research. Work performed while at Google Brain. Work performed while at Google Research. 31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA.",
+                        "children": [
+                          {
+                            "font": 5.98,
+                            "text": "\u2020",
+                            "children": []
+                          },
+                          {
+                            "font": 5.98,
+                            "text": "\u2021",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "font": 9.98,
+                "text": "sequences. Aligning the positions to steps in computation time, they generate a sequence of hidden",
+                "children": [
+                  {
+                    "font": 9.91,
+                    "text": "states",
+                    "children": []
+                  },
+                  {
+                    "font": 9.96,
+                    "text": "h h t 18",
+                    "children": [
+                      {
+                        "font": 6.97,
+                        "text": "t",
+                        "children": []
+                      },
+                      {
+                        "font": 9.91,
+                        "text": ", as a function of the previous hidden state",
+                        "children": []
+                      },
+                      {
+                        "font": 6.97,
+                        "text": "t \u2212 1",
+                        "children": []
+                      },
+                      {
+                        "font": 9.91,
+                        "text": "and the input for position",
+                        "children": []
+                      },
+                      {
+                        "font": 9.91,
+                        "text": ". This inherently",
+                        "children": [
+                          {
+                            "font": 9.86,
+                            "text": "sequential nature precludes parallelization within training examples, which becomes critical at longer",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "font": 9.95,
+                        "text": "sequence lengths, as memory constraints limit batching across examples. Recent work has achieved",
+                        "children": [
+                          {
+                            "font": 9.86,
+                            "text": "signi\ufb01cant improvements in computational ef\ufb01ciency through factorization tricks [",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "font": 9.86,
+                        "text": "] and conditional",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "font": 10.05,
+                "text": "computation [ ], while also improving model performance in case of the latter. The fundamental",
+                "children": [
+                  {
+                    "font": 9.96,
+                    "text": "26",
+                    "children": []
+                  },
+                  {
+                    "font": 9.96,
+                    "text": "constraint of sequential computation, however, remains.",
+                    "children": [
+                      {
+                        "font": 9.93,
+                        "text": "Attention mechanisms have become an integral part of compelling sequence modeling and transduc-",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "font": 9.98,
+                    "text": "tion models in various tasks, allowing modeling of dependencies without regard to their distance in",
+                    "children": [
+                      {
+                        "font": 9.86,
+                        "text": "the input or output sequences [",
+                        "children": []
+                      },
+                      {
+                        "font": 9.96,
+                        "text": "2 16 22 are used in conjunction with a recurrent network.",
+                        "children": [
+                          {
+                            "font": 9.86,
+                            "text": ",",
+                            "children": []
+                          },
+                          {
+                            "font": 9.86,
+                            "text": "]. In all but a few cases [",
+                            "children": []
+                          },
+                          {
+                            "font": 9.86,
+                            "text": "], however, such attention mechanisms",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "font": 10.03,
+                "text": "relying entirely on an attention mechanism to draw global dependencies between input and output.",
+                "children": [
+                  {
+                    "font": 9.96,
+                    "text": "The Transformer allows for signi\ufb01cantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "font": 9.9,
+            "text": "The goal of reducing sequential computation also forms the foundation of the Extended Neural GPU",
+            "children": [
+              {
+                "font": 9.86,
+                "text": "[",
+                "children": []
+              }
+            ]
+          },
+          {
+            "font": 9.96,
+            "text": "20 15 8",
+            "children": [
+              {
+                "font": 9.86,
+                "text": "], ByteNet [",
+                "children": []
+              },
+              {
+                "font": 9.86,
+                "text": "] and ConvS2S [",
+                "children": []
+              },
+              {
+                "font": 9.86,
+                "text": "], all of which use convolutional neural networks as basic building block, computing hidden representations in parallel for all input and output positions. In these models, the number of operations required to relate signals from two arbitrary input or output positions grows",
+                "children": []
+              },
+              {
+                "font": 9.88,
+                "text": "in the distance between positions, linearly for ConvS2S and logarithmically for ByteNet. This makes",
+                "children": []
+              }
+            ]
+          },
+          {
+            "font": 10.06,
+            "text": "it more dif\ufb01cult to learn dependencies between distant positions [ ]. In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as of a single sequence in order to compute a representation of the sequence. Self-attention has been End-to-end memory networks are based on a recurrent attention mechanism instead of sequence- To the best of our knowledge, however, the Transformer is the \ufb01rst transduction model relying",
+            "children": [
+              {
+                "font": 9.96,
+                "text": "11",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "described in section 3.2.",
+                "children": [
+                  {
+                    "font": 9.89,
+                    "text": "Self-attention, sometimes called intra-attention is an attention mechanism relating different positions",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "font": 9.96,
+                "text": "used successfully in a variety of tasks including reading comprehension, abstractive summarization, textual entailment and learning task-independent sentence representations [4, 22, 23, 19].",
+                "children": []
+              },
+              {
+                "font": 9.87,
+                "text": "aligned recurrence and have been shown to perform well on simple-language question answering and",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "language modeling tasks [28].",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "entirely on self-attention to compute representations of its input and output without using sequence- self-attention and discuss its advantages over models such as [14, 15] and [8].",
+                "children": [
+                  {
+                    "font": 9.95,
+                    "text": "aligned RNNs or convolution. In the following sections, we will describe the Transformer, motivate",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "font": 9.94,
+            "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [",
+            "children": []
+          },
+          {
+            "font": 9.96,
+            "text": "5 2 29",
+            "children": [
+              {
+                "font": 9.94,
+                "text": ",",
+                "children": []
+              },
+              {
+                "font": 9.94,
+                "text": ",",
+                "children": []
+              },
+              {
+                "font": 9.94,
+                "text": "].",
+                "children": []
+              }
+            ]
+          },
+          {
+            "font": 10.06,
+            "text": "Here, the encoder maps an input sequence of symbol representations to a sequence of continuous representations . Given , the decoder then generates an output sequence of symbols one element at a time. At each step the model is auto-regressive connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, The encoder is composed of a stack of identical layers. Each layer has two",
+            "children": [
+              {
+                "font": 9.96,
+                "text": "( x , ..., x )",
+                "children": [
+                  {
+                    "font": 6.97,
+                    "text": "1",
+                    "children": []
+                  },
+                  {
+                    "font": 6.97,
+                    "text": "n",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "font": 9.96,
+                "text": "z = ( z , ..., z )",
+                "children": [
+                  {
+                    "font": 6.97,
+                    "text": "1",
+                    "children": []
+                  },
+                  {
+                    "font": 6.97,
+                    "text": "n",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "font": 9.96,
+                "text": "z",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "( y , ..., y )",
+                "children": [
+                  {
+                    "font": 6.97,
+                    "text": "1",
+                    "children": []
+                  },
+                  {
+                    "font": 6.97,
+                    "text": "m",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "font": 9.96,
+                "text": "[9], consuming the previously generated symbols as additional input when generating the next.",
+                "children": []
+              },
+              {
+                "font": 10.02,
+                "text": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "respectively. 3.1 Encoder and Decoder Stacks Encoder:",
+                "children": []
+              },
+              {
+                "font": 9.96,
+                "text": "N = 6",
+                "children": []
+              },
+              {
+                "font": 10.01,
+                "text": "sub-layers. The \ufb01rst is a multi-head self-attention mechanism, and the second is a simple, position-",
+                "children": [
+                  {
+                    "font": 9.96,
+                    "text": "2",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
